@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html class="dark">
+  <head>
+    <title>Atom URL</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbo-track': 'reload', defer: true %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-surface min-h-screen flex flex-col text-gray-300 font-sans antialiased">
+
+    <header class="bg-surface-raised border-b border-surface-border sticky top-0 z-40 backdrop-blur-sm bg-opacity-90">
+      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <%= link_to root_path, class: "flex items-center space-x-3 group" do %>
+            <%= image_tag "atom.svg", alt: "Atom URL Logo", class: "h-9 w-9 transition-transform group-hover:rotate-45 duration-500" %>
+            <h1 class="text-2xl font-semibold text-white tracking-tight">atom<span class="text-accent">.url</span></h1>
+          <% end %>
+        </div>
+
+        <nav>
+          <ul class="flex gap-3">
+            <% if user_signed_in? %>
+              <li>
+                <%= link_to "Edit Profile", edit_user_registration_path, data: { turbo_frame: "modal" }, class: "text-sm px-4 py-2 rounded-lg border border-surface-border text-gray-300 hover:border-accent hover:text-accent transition-all duration-200" %>
+              </li>
+              <li>
+                <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-sm px-4 py-2 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500/20 transition-all duration-200" %>
+              </li>
+            <% else %>
+              <li>
+                <%= link_to new_user_registration_path, data: { turbo_frame: "modal" }, class: "text-sm px-4 py-2 rounded-lg bg-accent/10 text-accent border border-accent/20 hover:bg-accent/20 transition-all duration-200" do %>
+                  Sign Up / Log In
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-6 py-10">
+      <% if notice %>
+        <div class="mb-6 px-4 py-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm animate-fade-in">
+          <p><%= notice %></p>
+        </div>
+      <% end %>
+
+      <% if alert %>
+        <div class="mb-6 px-4 py-3 rounded-lg border border-red-500/30 bg-red-500/10 text-red-400 text-sm animate-fade-in">
+          <p><%= alert %></p>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="border-t border-surface-border py-6 text-center">
+      <p class="text-sm text-gray-600">&copy; <%= Time.current.year %> atom.url &mdash; built with rails</p>
+    </footer>
+
+    <div id="modal-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 hidden" data-controller="modal">
+      <div class="bg-surface-raised border border-surface-border p-8 rounded-2xl shadow-glow-lg w-full max-w-md animate-fade-in relative">
+        <%= turbo_frame_tag "modal" do %>
+        <% end %>
+        <button data-action="modal#close" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("turbo:frame-load", function(event) {
+        if (event.target.id === "modal") {
+          const successElement = event.target.querySelector('[data-success="true"]');
+          if (successElement) {
+            window.location.href = "<%= root_path %>";
+          } else {
+            document.getElementById("modal-overlay").classList.remove("hidden");
+            document.getElementById("modal-overlay").classList.add("flex");
+          }
+        }
+      });
+
+      document.getElementById("modal-overlay").addEventListener("click", function(event) {
+        if (event.target === this || event.target.matches('[data-action="modal#close"]')) {
+          this.classList.remove("flex");
+          this.classList.add("hidden");
+        }
+      });
+
+      document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+          document.getElementById("modal-overlay").classList.remove("flex");
+          document.getElementById("modal-overlay").classList.add("hidden");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+# config/sidekiq.yml
+:concurrency: 5
+:queues:
+  - default
+  - mailers
+  - url_shortening
+
+production:
+  :url: <%= ENV['REDIS_URL'] %>
