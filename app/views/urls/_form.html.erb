@@ -1,0 +1,17 @@
+<%= form_with(model: url, url: urls_path, class: "space-y-5", id: "shorten-form", data: { turbo: true }) do |form| %>
+  <div>
+    <%= form.label :original_url, "Paste your long URL", class: "block text-sm font-medium text-gray-400 mb-2" %>
+    <div class="flex gap-3">
+      <%= form.text_field :original_url,
+          class: "flex-1 px-4 py-3 bg-surface border border-surface-border rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all duration-200 font-mono text-sm",
+          placeholder: "https://example.com/very-long-url...",
+          pattern: "https?://.*",
+          required: true %>
+      <%= form.submit "Shorten",
+          class: "px-6 py-3 rounded-xl bg-accent text-black font-semibold text-sm hover:bg-accent-light focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all duration-200 cursor-pointer whitespace-nowrap" %>
+    </div>
+    <% if url.errors.any? %>
+      <p class="mt-2 text-sm text-red-400"><%= url.errors.full_messages.join(", ") %></p>
+    <% end %>
+  </div>
+<% end %>

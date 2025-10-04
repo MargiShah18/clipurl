@@ -1,0 +1,40 @@
+<div class="max-w-2xl mx-auto">
+  <div class="text-center mb-8">
+    <h2 class="text-4xl font-bold text-white tracking-tight mb-2">
+      Shorten any link
+    </h2>
+    <p class="text-gray-500 text-lg">Paste a long URL and get a clean, short link instantly.</p>
+  </div>
+
+  <div id="form-container" class="bg-surface-raised border border-surface-border rounded-2xl p-8 shadow-glow">
+    <%= render partial: "form", locals: { url: @url } %>
+  </div>
+</div>
+
+<div class="mt-16 max-w-5xl mx-auto">
+  <h3 class="text-xl font-semibold text-white mb-6">Recent links</h3>
+
+  <div class="bg-surface-raised border border-surface-border rounded-2xl overflow-hidden">
+    <table class="w-full">
+      <thead>
+        <tr class="border-b border-surface-border">
+          <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Short URL</th>
+          <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Original URL</th>
+          <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" colspan="<%= user_signed_in? ? 1 : 2 %>">Title</th>
+          <% if user_signed_in? %>
+            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody id="recent-urls">
+        <% @urls.each do |url| %>
+          <%= render partial: "url", locals: { url: url } %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-6 flex justify-end items-center">
+    <%= paginate @urls %>
+  </div>
+</div>

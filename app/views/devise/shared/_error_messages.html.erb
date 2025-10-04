@@ -1,0 +1,12 @@
+<% if resource.errors.any? || flash[:alert].present? %>
+  <div class="px-4 py-3 rounded-xl border border-red-500/30 bg-red-500/10 text-sm text-red-400">
+    <ul class="space-y-1">
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      <% if flash[:alert].present? %>
+        <li><%= flash[:alert] %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

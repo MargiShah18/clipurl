@@ -1,0 +1,48 @@
+<div id="form-container" class="bg-surface-raised border border-surface-border rounded-2xl p-8 shadow-glow animate-fade-in">
+  <% if local_assigns[:url] && url.present? %>
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/10 mb-4">
+        <svg class="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+      </div>
+      <h2 class="text-xl font-semibold text-white">Link shortened</h2>
+      <p class="text-sm text-gray-500 mt-1"><%= url.title || "No title available" %></p>
+    </div>
+
+    <div class="flex items-center gap-3 bg-surface border border-surface-border rounded-xl p-4 mb-4">
+      <a href="<%= short_url(url.short_code) %>" target="_blank" class="text-accent hover:text-accent-light font-mono text-sm truncate flex-1 transition-colors">
+        <%= short_url(url.short_code) %>
+      </a>
+      <div
+        data-controller="copy"
+        data-copy-url-value="<%= short_url(url.short_code) %>"
+        data-copy-target="icon"
+        data-action="click->copy#copy"
+        class="p-2 rounded-lg cursor-pointer text-gray-500 hover:text-accent hover:bg-accent/10 transition-all duration-200">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+      </div>
+    </div>
+
+    <p class="text-xs text-gray-600 text-center truncate">
+      <%= url.original_url %>
+    </p>
+
+    <% unless user_signed_in? %>
+      <p class="text-sm text-gray-500 text-center mt-4">
+        Sign up to track clicks and view analytics.
+      </p>
+    <% end %>
+
+  <% else %>
+    <div class="text-center py-4">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 mb-4">
+        <svg class="w-6 h-6 text-accent animate-pulse-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      </div>
+      <h2 class="text-xl font-semibold text-white mb-2">Processing your link...</h2>
+      <p class="text-sm text-gray-500">Refresh the page in a moment to see your shortened URL.</p>
+    </div>
+  <% end %>
+
+  <div class="mt-8 text-center">
+    <%= link_to "Shorten another", root_path, class: "text-sm text-accent hover:text-accent-light transition-colors" %>
+  </div>
+</div>
