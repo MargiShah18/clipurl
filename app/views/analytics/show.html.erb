@@ -1,0 +1,90 @@
+<div class="max-w-5xl mx-auto">
+
+  <div class="mb-8">
+    <%= link_to root_path, class: "inline-flex items-center gap-2 text-sm text-gray-500 hover:text-accent transition-colors" do %>
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+      Back to links
+    <% end %>
+  </div>
+
+  <div class="bg-surface-raised border border-surface-border rounded-2xl p-8 mb-8">
+    <h2 class="text-2xl font-semibold text-white mb-2">
+      Analytics for
+      <%= link_to "#{request.base_url}/#{@url.short_code}", short_path(@url.short_code), target: "_blank", class: "text-accent hover:text-accent-light font-mono transition-colors" %>
+    </h2>
+    <p class="text-sm text-gray-500">
+      Original:
+      <%= link_to @url.original_url, @url.original_url, target: "_blank", class: "text-gray-400 hover:text-white break-all transition-colors" %>
+    </p>
+  </div>
+
+  <div class="mb-8">
+    <label for="period" class="block text-sm font-medium text-gray-400 mb-2">Time period</label>
+    <select id="period" name="period" onchange="location = this.value;" class="bg-surface border border-surface-border text-gray-300 py-2.5 px-4 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all">
+      <option value="<%= analytics_path(@url) %>" <%= 'selected' if params[:period].blank? %>>Past Week</option>
+      <option value="<%= analytics_path(@url, period: 'month') %>" <%= 'selected' if params[:period] == 'month' %>>Monthly</option>
+      <option value="<%= analytics_path(@url, period: 'year') %>" <%= 'selected' if params[:period] == 'year' %>>Yearly</option>
+    </select>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-surface-raised border border-surface-border rounded-2xl p-6">
+      <h3 class="text-sm font-medium text-gray-400 mb-4">Visit Counts</h3>
+      <%= line_chart @visit_counts, height: "280px", library: {
+        title: { text: "" },
+        chart: { backgroundColor: 'transparent' },
+        xAxis: { title: { text: "Date", style: { color: "#6b7280" } }, labels: { style: { color: "#6b7280" } }, gridLineColor: '#1a1a1a', lineColor: '#2a2a2a' },
+        yAxis: { title: { text: "Visits", style: { color: "#6b7280" } }, labels: { style: { color: "#6b7280" } }, gridLineColor: '#1a1a1a' },
+        legend: { enabled: false },
+        plotOptions: {
+          series: {
+            color: "#06b6d4",
+            marker: { fillColor: "#06b6d4", lineColor: "#0a0a0a", lineWidth: 2 }
+          }
+        },
+        tooltip: { style: { color: "#e5e7eb" }, backgroundColor: "#141414", borderColor: "#2a2a2a" }
+      } %>
+    </div>
+
+    <div class="bg-surface-raised border border-surface-border rounded-2xl p-6">
+      <h3 class="text-sm font-medium text-gray-400 mb-4">Geographical Distribution</h3>
+      <%= pie_chart @geo_distribution, height: "280px", library: {
+        title: { text: "" },
+        chart: { backgroundColor: 'transparent' },
+        tooltip: { style: { color: "#e5e7eb" }, backgroundColor: "#141414", borderColor: "#2a2a2a" },
+        plotOptions: {
+          pie: {
+            colors: ["#06b6d4", "#a78bfa", "#34d399", "#f472b6", "#fbbf24"],
+            dataLabels: { style: { color: "#d1d5db" } }
+          }
+        },
+        legend: { itemStyle: { color: "#6b7280" }, itemHoverStyle: { color: "#06b6d4" } }
+      } %>
+    </div>
+  </div>
+
+  <div class="bg-surface-raised border border-surface-border rounded-2xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-surface-border">
+      <h3 class="text-sm font-medium text-gray-400">All Visits</h3>
+    </div>
+    <table class="w-full">
+      <thead>
+        <tr class="border-b border-surface-border">
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Timestamp</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">IP Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @visits.each do |visit| %>
+          <tr class="border-b border-surface-border hover:bg-surface-overlay transition-colors duration-150">
+            <td class="px-6 py-3 text-sm text-gray-400"><%= visit.created_at.strftime("%Y-%m-%d %H:%M:%S") %></td>
+            <td class="px-6 py-3 text-sm text-gray-400"><%= "#{visit.state}, #{visit.country}" %></td>
+            <td class="px-6 py-3 text-sm text-gray-500 font-mono"><%= visit.ip_address %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+</div>
