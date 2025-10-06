@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="dark">
   <head>
-    <title>Atom URL</title>
+    <title>ClipURL</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -19,8 +19,8 @@
       <div class="container mx-auto px-6 py-4 flex items-center justify-between">
         <div class="flex items-center space-x-4">
           <%= link_to root_path, class: "flex items-center space-x-3 group" do %>
-            <%= image_tag "atom.svg", alt: "Atom URL Logo", class: "h-9 w-9 transition-transform group-hover:rotate-45 duration-500" %>
-            <h1 class="text-2xl font-semibold text-white tracking-tight">atom<span class="text-accent">.url</span></h1>
+            <%= image_tag "atom.svg", alt: "ClipURL Logo", class: "h-9 w-9 transition-transform group-hover:rotate-45 duration-500" %>
+            <h1 class="text-2xl font-semibold text-white tracking-tight">Clip<span class="text-accent">URL</span></h1>
           <% end %>
         </div>
 
@@ -62,7 +62,7 @@
     </main>
 
     <footer class="border-t border-surface-border py-6 text-center">
-      <p class="text-sm text-gray-600">&copy; <%= Time.current.year %> atom.url &mdash; built with rails</p>
+      <p class="text-sm text-gray-600">&copy; <%= Time.current.year %> ClipURL &mdash; built with rails</p>
     </footer>
 
     <div id="modal-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 hidden" data-controller="modal">
